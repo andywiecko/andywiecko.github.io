@@ -97,28 +97,34 @@ content: "[" counter(list-item) "]\2003";
 
       <h2 id="projects">2 Projects</h2>
 
-      <h3 id="graphs" style="display: flex; align-items: center; gap: 12px;">
-        UIT Graphs
-      </h3>
       <p>
+        <figure>
+          <p align="center">
+          <img id='logo-graphs' src='assets/uit-graphs-logo-light.png' width='250px' loading='lazy' alt='UIT Graphs'/>
+          </p>
+        </figure>
+
         A Unity graph plotting package available on the 
         <a href="https://assetstore.unity.com/packages/slug/374468">Unity Asset Store</a>. 
         The package is inspired by industry-standard plotting tools such as gnuplot and matplotlib, and allows you to create graphs both at runtime and in the Unity Editor.
       
-        <figure id='logo-graphs'>
-          <p align="center">
-          <img src="assets/logo-graphs.png" width="70%" loading="lazy" alt="UIT Graphs"/>
-          </p>
-        </figure>
       </p>
 
-      <h3 id="triangulator" style="display: flex; align-items: center; gap: 12px;">
-        BurstTriangulator
-        <a href="https://github.com/andywiecko/BurstTriangulator/">
-          <img src="https://img.shields.io/github/stars/andywiecko/BurstTriangulator?style=social" alt="GitHub Repo stars">
-        </a>
-      </h3>
+      <br>
+
       <p>
+<figure style="position: relative; display: flex; justify-content: center; align-items: center; margin: 0; flex-wrap: wrap;">
+    <img id="triangulator" src="assets/burst-triangulator-logo-light.svg" loading="lazy" alt="Burst Triangulator" style="width: 250px; max-width: 100%;">
+
+    <a href="https://github.com/andywiecko/BurstTriangulator/"
+       style="position: absolute; right: 0; bottom: -28px;">
+        <img src="https://img.shields.io/github/stars/andywiecko/BurstTriangulator?style=social"
+             alt="GitHub Repo stars">
+    </a>
+</figure>
+
+        <br>
+
         A single-file package which provides Delaunay triangulation of the given set of points with constraints and mesh refinement.
         To view the documentation for the manual and scripting API access it online
           <a href="https://andywiecko.github.io/BurstTriangulator/manual/"><b>here</b></a>.
@@ -126,18 +132,24 @@ content: "[" counter(list-item) "]\2003";
         The top-left image shows the result without any refinement.
         Open the image in a new tab to see the details.
 
+      <br>
+
         <figure id='lake'><img src="assets/lake-preview-light.png" loading="lazy" alt="Lake Superior"/></figure>
       </p>
 
       <br>
 
-      <h3 id="pbd2d" style="display: flex; align-items: center; gap: 12px;">
-        PBD2D
-        <a href="https://github.com/andywiecko/pbd2d/">
-          <img src="https://img.shields.io/github/stars/andywiecko/pbd2d?style=social" alt="GitHub Repo stars">
-        </a>
-      </h3>
       <p>
+        <div id="pbd2d" style="position: relative; display: flex; justify-content: center; align-items: center; margin: 0; flex-wrap: wrap;">
+        <h3>PBD2D</h3>
+
+    <a href="https://github.com/andywiecko/pbd2d/"
+       style="position: absolute; right: 0; bottom: 0px;">
+        <img src="https://img.shields.io/github/stars/andywiecko/pbd2d?style=social"
+             alt="GitHub Repo stars">
+    </a>
+        </div>
+
         Unity package for Position Based Dynamics in two dimensions.
         <br>
         <br>
@@ -364,6 +376,8 @@ content: "[" counter(list-item) "]\2003";
     const darkModeToggle = document.getElementById('dark-mode-toggle')
     const light = document.getElementById('light')
     const lake = document.getElementById('lake')
+    const triangulator = document.getElementById('triangulator')
+    const graphs = document.getElementById('logo-graphs')
     darkModeToggle.addEventListener('click', () => {
       document.body.classList.toggle('latex-dark')
       light.innerHTML = document.body.classList.contains('latex-dark') ?
@@ -372,6 +386,12 @@ content: "[" counter(list-item) "]\2003";
       lake.innerHTML = document.body.classList.contains('latex-dark') ?
         "<img src='assets/lake-preview-dark.png' loading='lazy' alt='Lake Superior'/>" :
         "<img src='assets/lake-preview-light.png' loading='lazy' alt='Lake Superior'/>"
+      triangulator.outerHTML = document.body.classList.contains('latex-dark') ?
+        "<img id='triangulator' src='assets/burst-triangulator-logo-dark.svg' loading='lazy' alt='Burst Triangulator' style='width: 250px; max-width: 100%;'>" :
+        "<img id='triangulator' src='assets/burst-triangulator-logo-light.svg' loading='lazy' alt='Burst Triangulator' style='width: 250px; max-width: 100%;'>"
+      graphs.outerHTML = document.body.classList.contains('latex-dark') ?
+       "<img id='logo-graphs' src='assets/uit-graphs-logo-dark.png' width='250px' loading='lazy' alt='UIT Graphs'/>" :
+       "<img id='logo-graphs' src='assets/uit-graphs-logo-light.png' width='250px' loading='lazy' alt='UIT Graphs'/>"
     })
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
